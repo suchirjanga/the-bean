@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm create *)",
+      "Bash(npm install *)",
+      "Bash(npm ls *)",
+      "Bash(npm run *)",
+      "Bash(gh repo *)",
+      "Bash(gh api *)",
+      "WebFetch(domain:github.com)",
+      "WebFetch(domain:raw.githubusercontent.com)",
+      "PowerShell(gh *)",
+      "PowerShell(winget *)",
+      "Bash(gh *)",
+      "Bash(git init *)",
+      "Bash(git config *)",
+      "Bash(git -C site log --oneline -10)",
+      "Bash(git -C site remote -v)",
+      "Bash(git -C site status --short)",
+      "Bash(git add *)"
+    ]
+  }
+}

@@ -1,0 +1,244 @@
+/* ---------- Wrapper / pinned shell ---------- */
+.brewing-journey {
+  position: relative;
+  width: 100%;
+  height: 500vh;
+  background: var(--bg);
+}
+
+.brewing-journey__pinned {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.brewing-journey__track {
+  display: flex;
+  flex-direction: row;
+  width: 500vw;
+  height: 100vh;
+  will-change: transform;
+}
+
+/* ---------- Panel ---------- */
+.brewing-panel {
+  position: relative;
+  flex: 0 0 100vw;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.brewing-panel__bg {
+  position: absolute;
+  top: 0;
+  left: -15vw;
+  width: 130vw;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 0;
+  will-change: transform, opacity;
+  transform: translate3d(0, 0, 0);
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+}
+
+/* Panel 2 (THE GRIND) — grinder is the hero subject; crop tight to the right
+   side and accept losing the beans on the left out of frame. */
+.brewing-panel__bg[src*='brew-2-grind'] {
+  object-position: 88% 50%;
+}
+
+.brewing-panel__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    rgba(28, 20, 14, 0.55) 0%,
+    rgba(28, 20, 14, 0) 60%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.brewing-panel__content {
+  position: absolute;
+  left: 8vw;
+  bottom: 14vh;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 1.35rem;
+  max-width: 560px;
+  padding: 0;
+}
+
+/* ---------- Eyebrow (kinetic) ---------- */
+.brewing-panel__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--tan);
+}
+
+.brewing-panel__eyebrow-line {
+  display: inline-block;
+  width: 0;
+  height: 1px;
+  background: var(--tan);
+  flex-shrink: 0;
+}
+
+.brewing-panel__eyebrow-text {
+  display: inline-flex;
+}
+
+.brewing-panel__eyebrow-letter {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+/* ---------- Title (mask reveal target) ---------- */
+.brewing-panel__title {
+  font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+  font-weight: 600;
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  color: var(--cream);
+  max-width: 18ch;
+  font-feature-settings: 'ss02', 'kern';
+  margin: 0;
+  /* Initial state — overridden by GSAP on entrance */
+  clip-path: inset(0 100% 0 0);
+  transform-origin: center;
+}
+
+.brewing-panel__description {
+  font-family: var(--sans);
+  font-size: 1.125rem;
+  line-height: 1.7;
+  letter-spacing: 0.01em;
+  font-weight: 300;
+  color: var(--cream-80);
+  max-width: 50ch;
+  margin: 0;
+  opacity: 0;
+  text-shadow: 0 1px 2px rgba(20, 14, 10, 0.35);
+}
+
+/* ---------- Progress (desktop only) ---------- */
+.brewing-progress {
+  position: fixed;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 60;
+  width: 60vw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  pointer-events: none;
+}
+
+.brewing-progress__count {
+  font-family: var(--sans);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--cream-80);
+}
+
+.brewing-progress__bar {
+  position: relative;
+  width: 100%;
+  height: 1px;
+  background: rgba(245, 239, 230, 0.15);
+  overflow: hidden;
+}
+
+.brewing-progress__fill {
+  position: absolute;
+  inset: 0;
+  background: rgba(245, 239, 230, 0.8);
+  transform: scaleX(0);
+  transform-origin: left center;
+  will-change: transform;
+}
+
+.brewing-progress__label {
+  font-family: var(--sans);
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(245, 239, 230, 0.7);
+}
+
+/* ---------- Mobile fallback (vertical stack) ---------- */
+.brewing-journey--mobile {
+  height: auto;
+}
+
+.brewing-journey--mobile .brewing-journey__pinned {
+  height: auto;
+  overflow: visible;
+}
+
+.brewing-journey--mobile .brewing-journey__track {
+  flex-direction: column;
+  width: 100%;
+  height: auto;
+}
+
+.brewing-journey--mobile .brewing-panel {
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+.brewing-journey--mobile .brewing-panel__bg {
+  left: 0;
+  width: 100%;
+  /* No parallax on mobile — Enhancement B disabled per spec */
+}
+
+@media (max-width: 768px) {
+  .brewing-progress {
+    display: none;
+  }
+
+  .brewing-panel__title {
+    font-size: clamp(2rem, 8vw, 3.25rem);
+  }
+
+  .brewing-panel__description {
+    font-size: 1rem;
+    max-width: 85vw;
+  }
+
+  .brewing-panel__content {
+    left: 6vw;
+    bottom: 12vh;
+    max-width: 85vw;
+  }
+}
+
+@media (max-width: 640px) {
+  .brewing-panel__title {
+    font-size: clamp(2rem, 8vw, 3rem);
+  }
+}
